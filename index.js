@@ -1,20 +1,17 @@
 const express = require("express");
 const cors = require("cors");
 const app = express();
-const PORT = 5000;
+
+const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
 
-let todos = [
- 
-];
-
+let todos = [];
 
 app.get("/todo", (req, res) => {
   res.json(todos);
 });
-
 
 app.post("/todo", (req, res) => {
   const newTodo = req.body;
@@ -27,7 +24,6 @@ app.delete("/todo/:id", (req, res) => {
   todos = todos.filter(todo => todo.id !== id);
   res.json({ message: "Todo deleted", todos });
 });
- 
 
 app.patch("/todo/:id", (req, res) => {
   const id = parseInt(req.params.id);
@@ -40,5 +36,6 @@ app.patch("/todo/:id", (req, res) => {
   }
 });
 
-
-app.listen(PORT, () => console.log(` Server running at http://localhost:${PORT}`));
+app.listen(PORT, () =>
+  console.log(`Server running at http://localhost:${PORT}`)
+);
